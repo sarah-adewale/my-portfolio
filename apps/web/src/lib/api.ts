@@ -54,19 +54,3 @@ async function get<T>(path: string, budgetMs = 8000): Promise<T> {
 export const getProjects = cache((budgetMs?: number) => get<Project[]>("/projects", budgetMs));
 
 export const getArticles = (budgetMs?: number) => get<Article[]>("/articles", budgetMs);
-
-export interface ContactMessage {
-  name: string;
-  email: string;
-  message: string;
-  website?: string;
-}
-
-export async function sendContactMessage(body: ContactMessage): Promise<void> {
-  const res = await fetch(`${API_URL}/contact`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(res.status === 429 ? "Too many messages, try again in a minute." : "Something went wrong.");
-}

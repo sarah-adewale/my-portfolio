@@ -30,27 +30,9 @@ describe('API (e2e)', () => {
     return request(app.getHttpServer()).get('/projects/nope').expect(404);
   });
 
-  it('POST /contact accepts a valid message', () => {
-    return request(app.getHttpServer())
-      .post('/contact')
-      .send({ name: 'Ada', email: 'ada@example.com', message: 'Hello there, Sarah!' })
-      .expect(202);
-  });
-
-  it('POST /contact rejects an invalid email', () => {
-    return request(app.getHttpServer())
-      .post('/contact')
-      .send({ name: 'Ada', email: 'not-an-email', message: 'Hello there, Sarah!' })
-      .expect(400);
-  });
-
-  it('POST /contact allows 3 messages a minute, then returns 429', async () => {
-    const send = () =>
-      request(app.getHttpServer())
-        .post('/contact')
-        .send({ name: 'Ada', email: 'ada@example.com', message: 'Hello there, Sarah!' });
-    for (let i = 0; i < 3; i++) await send().expect(202);
-    const res = await send().expect(429);
+  it('allows 60 requests a minute per client, then returns 429', async () => {
+    for (let i = 0; i < 60; i++) await request(app.getHttpServer()).get('/health').expect(200);
+    const res = await request(app.getHttpServer()).get('/health').expect(429);
     expect(Number(res.headers['retry-after'])).toBeGreaterThan(0);
   });
 
