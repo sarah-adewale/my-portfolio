@@ -1,7 +1,6 @@
 // Everything on the page that isn't loaded from the API.
 
-// TODO: replace with Sarah's Calendly link
-export const CALENDLY_URL = "https://calendly.com/";
+export const CALENDLY_URL = "https://calendly.com/sarahtemitopeadewale/30min";
 
 // "Send a message" opens a new email to this address
 export const CONTACT_EMAIL = "sarahtemitopeadewale@gmail.com";
