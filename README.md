@@ -56,7 +56,7 @@ cd apps/api
 vercel env add WEB_ORIGIN production       # the site's URL, e.g. https://sarah-portfolio.vercel.app
 ```
 
-`WEB_ORIGIN` must match the address people visit exactly (scheme, no trailing slash), or the browser blocks the
+`WEB_ORIGIN` must match the address people visit exactly (scheme, no trailing slash) (list several, comma-separated, e.g. while moving to a new domain), or the browser blocks the
 site's requests to the API. Use your custom domain once you add one. `PORT` and `DEVTO_USERNAME` have defaults.
 
 **3. Deploy the API** and note its URL:
