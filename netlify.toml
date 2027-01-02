@@ -7,9 +7,17 @@
   publish = "."
   command = ""
 
-# Every path, permanently, keeping the path (/v1/... still lands on the old site at hellosarah.dev/v1/...)
+# The homepage goes to the new site
+[[redirects]]
+  from = "/"
+  to = "https://hellosarah.dev/"
+  status = 301
+  force = true
+
+# Old deep links (aboutme.html, the resume PDF, images...) go to the same file in the old site,
+# which now lives under /v1 on hellosarah.dev
 [[redirects]]
   from = "/*"
-  to = "https://hellosarah.dev/:splat"
+  to = "https://hellosarah.dev/v1/:splat"
   status = 301
   force = true
