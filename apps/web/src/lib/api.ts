@@ -15,6 +15,15 @@ export interface Project {
   comingSoon?: boolean;
   logo?: string;
   preview?: string;
+  pages?: ProjectPage[];
+}
+
+export interface ProjectPage {
+  title: string;
+  summary: string;
+  platforms: string[];
+  testing: string[];
+  url?: string;
 }
 
 // Mirrors apps/api/src/articles/article.ts

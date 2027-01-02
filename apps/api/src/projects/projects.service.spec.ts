@@ -12,6 +12,12 @@ describe('ProjectsService', () => {
     expect(() => service.findOne('nope')).toThrow(NotFoundException);
   });
 
+  it('lists the Cede work first, with its three products', () => {
+    const [first] = service.findAll().filter((p) => p.kind === 'project' && p.featured);
+    expect(first.slug).toBe('cede');
+    expect(first.pages?.map((p) => p.title)).toEqual(['Cede C2C', 'Cede B2B', 'Cede MFB']);
+  });
+
   it('has unique slugs', () => {
     const slugs = service.findAll().map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

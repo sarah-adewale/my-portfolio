@@ -3,7 +3,41 @@ import type { Project } from './project.js';
 // Seeded from the v1 portfolio. Move to a database once projects are edited outside the code.
 // Previews are animated WebP, converted from the v1 GIFs (about a third of the size).
 // Logos for the v1 projects were taken from each site or repo and made into white silhouettes.
+const CEDE_TESTING = ['Functional', 'Integration', 'API', 'Security', 'Automated'];
+
 export const projects: Project[] = [
+  // Kept general (no product names, logos or screenshots) until Cede approves featuring its products.
+  // The Voye admin sign-in is deliberately not linked: it's a development environment.
+  {
+    slug: 'cede',
+    kind: 'project',
+    featured: true,
+    title: 'Cede Technologies',
+    summary:
+      'Lead QA Engineer for every Cede mobile and web product. I write the test cases and bug reports, and run functional, integration, API, security and automated tests.',
+    stack: CEDE_TESTING,
+    pages: [
+      {
+        title: 'Cede C2C',
+        summary: 'A consumer payments app: a mobile app for customers and a web admin for the operations team.',
+        platforms: ['Mobile app', 'Web admin'],
+        testing: CEDE_TESTING,
+      },
+      {
+        title: 'Cede B2B',
+        summary: 'A merchant portal where businesses apply and manage payments, and an admin portal for Cede’s team.',
+        platforms: ['Merchant portal (web)', 'Admin portal (web)'],
+        testing: CEDE_TESTING,
+        url: 'https://business.cedehq.com',
+      },
+      {
+        title: 'Cede MFB',
+        summary: 'A core banking application (CBA) for Cede’s microfinance bank, used on mobile and web.',
+        platforms: ['Mobile app', 'Web app'],
+        testing: CEDE_TESTING,
+      },
+    ],
+  },
   {
     slug: 'idara',
     kind: 'project',

@@ -727,6 +727,15 @@ body {
   color: var(--text-stack);
 }
 
+/* Several label lines (Platforms, Testing) share one block of spacing */
+.showcase__facts {
+  margin: var(--space-12) 0 var(--space-16);
+}
+
+.showcase__facts .showcase__stack {
+  margin: 0;
+}
+
 /* Mobile shows the full window; there is no hover to reveal it */
 @media (max-width: 1099px) {
   .window--showcase .window__frame {
@@ -1129,11 +1138,10 @@ body {
 }
 
 @media (max-width: 1099px) {
+  /* The forest belongs along the bottom of the desktop layout. In the single-column
+     layout it sat at the top of the page like a header, so it's hidden there. */
   .scenery {
-    position: static;
-    margin-top: var(--space-24);
-    height: 160px;
-    background-size: auto 160px;
+    display: none;
   }
 
   .footer {
