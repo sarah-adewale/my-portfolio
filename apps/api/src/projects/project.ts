@@ -14,4 +14,16 @@ export interface Project {
   // the tile shows a monogram.
   logo?: string;
   preview?: string;
+  // Several products under one window (e.g. work at a company); the window pages through them
+  pages?: ProjectPage[];
+}
+
+export interface ProjectPage {
+  title: string;
+  summary: string;
+  // Where the product runs, e.g. "Mobile app", "Web admin"
+  platforms: string[];
+  // Kinds of testing done on it
+  testing: string[];
+  url?: string;
 }

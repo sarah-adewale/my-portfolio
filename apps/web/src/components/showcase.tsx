@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Project } from "@/lib/api";
+import type { Project, ProjectPage } from "@/lib/api";
 import { ArrowUpRightIcon } from "./icons";
 import { Pager, Window } from "./window";
 
@@ -69,7 +69,46 @@ function Details({ project, command }: { project: Project; command: string }) {
   );
 }
 
+// One window for several products (e.g. QA work at a company), paged like the Tools window
+function PagedProjectWindow({ project, pages }: { project: Project; pages: ProjectPage[] }) {
+  const [index, setIndex] = useState(0);
+  const page = pages[index];
+  return (
+    <Window
+      title={project.title}
+      cover={<Cover project={project} />}
+      print={false}
+      pager={<Pager index={index} count={pages.length} label="product" onChange={setIndex} />}
+    >
+      <p>
+        <span className="term__prompt">$</span> qa --product {page.title.toLowerCase().replace(/\s+/g, "-")}
+      </p>
+      <div className="showcase__media showcase__media--logo">
+        <Logo project={project} />
+      </div>
+      <p className="showcase__name">{page.title}</p>
+      <p className="showcase__summary">{page.summary}</p>
+      <div className="showcase__facts">
+        <p className="showcase__stack">
+          <span>Platforms: </span>
+          <span>{page.platforms.join(", ")}</span>
+        </p>
+        <p className="showcase__stack">
+          <span>Testing: </span>
+          <span>{page.testing.join(", ")}</span>
+        </p>
+      </div>
+      {page.url && (
+        <a className="term__btn" href={page.url} target="_blank" rel="noopener noreferrer">
+          Visit {page.title} <ArrowUpRightIcon />
+        </a>
+      )}
+    </Window>
+  );
+}
+
 export function ProjectWindow({ project }: { project: Project }) {
+  if (project.pages?.length) return <PagedProjectWindow project={project} pages={project.pages} />;
   return (
     <Window title={project.title} cover={<Cover project={project} />} print={false}>
       <Details project={project} command={`open ${project.slug}`} />
