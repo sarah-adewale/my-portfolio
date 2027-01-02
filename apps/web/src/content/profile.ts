@@ -1,7 +1,9 @@
 // Everything on the page that isn't loaded from the API.
 
-// TODO: replace with Sarah's Calendly link
-export const CALENDLY_URL = "https://calendly.com/";
+export const CALENDLY_URL = "https://calendly.com/sarahtemitopeadewale/30min";
+
+// "Send a message" opens a new email to this address
+export const CONTACT_EMAIL = "sarahtemitopeadewale@gmail.com";
 
 export const RESUME_URL = "/v1/images/sarah-adewale-resume.pdf";
 
@@ -66,6 +68,7 @@ export const stack: { dir: string; items: { name: string; icon?: string }[] }[] 
     dir: "backend",
     items: [
       { name: "Node.js", icon: "Node.js" },
+      { name: "NestJS", icon: "NestJS" },
       { name: "Postman", icon: "Postman" },
       { name: "GraphQL", icon: "GraphQL" },
       { name: "cURL", icon: "cURL" },
@@ -81,13 +84,44 @@ export const stack: { dir: string; items: { name: string; icon?: string }[] }[] 
     ],
   },
   {
-    dir: "devops-and-qa",
+    dir: "devops",
     items: [
       { name: "AWS", icon: "AWS" },
       { name: "Heroku", icon: "Heroku" },
       { name: "GitHub", icon: "GitHub" },
-      { name: "Jest", icon: "Jest" },
+    ],
+  },
+  {
+    dir: "qa-automation",
+    items: [
+      { name: "Playwright", icon: "Playwright" },
       { name: "Cypress", icon: "Cypress" },
+      { name: "Selenium", icon: "Selenium" },
+      { name: "Appium", icon: "Appium" },
+      { name: "Jest", icon: "Jest" },
+      { name: "Cucumber", icon: "Cucumber" },
+      { name: "k6", icon: "k6" },
+      { name: "JMeter", icon: "JMeter" },
+      // BrowserStack's AI testing assistant; it has no logo of its own
+      { name: "Test Companion", icon: "BrowserStack" },
+    ],
+  },
+  {
+    dir: "qa-manual",
+    items: [
+      { name: "Jira", icon: "Jira" },
+      { name: "TestRail", icon: "TestRail" },
+      { name: "BrowserStack", icon: "BrowserStack" },
+    ],
+  },
+  {
+    dir: "security",
+    items: [
+      { name: "OWASP ZAP", icon: "OWASP-ZAP" },
+      { name: "Burp Suite", icon: "Burp-Suite" },
+      { name: "SonarSource", icon: "SonarSource" },
+      { name: "Snyk", icon: "Snyk" },
+      { name: "Wireshark", icon: "Wireshark" },
     ],
   },
 ];

@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { CareerWindow } from "@/components/career-window";
-import { ContactDialog } from "@/components/contact";
 import { DeferredArticles, DeferredProjects, DeferredTools, LoadingTile } from "@/components/deferred";
 import { ArticlesWindow } from "@/components/articles-window";
 import { Flashlight } from "@/components/flashlight";
@@ -66,7 +65,6 @@ export default function Home() {
         </main>
       </div>
       <Footer />
-      <ContactDialog />
     </div>
   );
 }

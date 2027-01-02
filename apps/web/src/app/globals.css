@@ -501,8 +501,6 @@ body {
 .window[data-collapsed] .window__dot--yellow::after { content: "+"; }
 .window__dot--green::after { content: "⤢"; font-size: 8px; }
 .window[data-full] .window__dot--green::after { content: "×"; font-size: 10px; }
-/* The contact dialog only closes, so its yellow dot always shows × */
-.contact .window__dot--yellow::after { content: "×"; font-size: 10px; opacity: 1; }
 
 .window__bar:hover .window__dot:not(:disabled)::after,
 .window__dot:focus-visible::after {
@@ -1036,57 +1034,6 @@ body {
 .jwt__claims td:first-child {
   color: var(--seg-1);
   white-space: nowrap;
-}
-
-/* ---------------------------------------------------------------------------
-   Contact dialog
-   --------------------------------------------------------------------------- */
-
-.contact {
-  width: min(520px, calc(100vw - 32px));
-  margin: auto;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--term-border);
-  border-radius: var(--radius-xl);
-  background: var(--term-bg);
-  color: var(--text);
-}
-
-.contact[open] {
-  animation: fade-in 200ms var(--ease);
-}
-
-.contact::backdrop {
-  background: var(--overlay);
-  backdrop-filter: blur(6px);
-}
-
-.contact__form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-}
-
-.contact__field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  font: 500 12px/1.2 var(--font-mono);
-}
-
-.contact__field input,
-.contact__field textarea {
-  padding: var(--space-8) var(--space-12);
-  border: 1px solid var(--term-border);
-  border-radius: var(--radius-m);
-  background: transparent;
-  color: var(--term-text);
-  font: 400 13px/1.5 var(--font-mono);
-}
-
-.contact__honeypot {
-  display: none;
 }
 
 /* ---------------------------------------------------------------------------
