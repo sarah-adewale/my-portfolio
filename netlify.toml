@@ -1,0 +1,15 @@
+# The old portfolio used to be hosted on Netlify (sarah-adewale.netlify.app).
+# The site now lives at hellosarah.dev on Vercel, so Netlify only redirects there.
+
+[build]
+  # A static folder with no package.json, so Netlify has nothing to install or build
+  base = "apps/web/public/v1"
+  publish = "."
+  command = ""
+
+# Every path, permanently, keeping the path (/v1/... still lands on the old site at hellosarah.dev/v1/...)
+[[redirects]]
+  from = "/*"
+  to = "https://hellosarah.dev/:splat"
+  status = 301
+  force = true
